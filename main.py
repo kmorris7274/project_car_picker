@@ -192,7 +192,8 @@ def validate_years(state: State,
 
     state.year_min_text = year_min
     state.year_max_text = year_max
-
+'''try and except are exception handling keywords, making sure there are no code-breaking errors
+from textbox inputs.'''
     try:
         minimum = int(year_min.strip())
         maximum = int(year_max.strip())
@@ -330,7 +331,8 @@ def results(state: State, model: str) -> Page:
                 and make_matches and model_matches):
             matching_cars.append(car)
 
-    # Sort matching cars by year, then manufacturer.
+    # Sort matching cars by year, then manufacturer. 
+    #Lambda creates temporary sorting key to help sorting
     matching_cars.sort(key=lambda car: (car.year, car.make))
 
     if len(matching_cars) == 0:
